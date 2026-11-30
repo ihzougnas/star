@@ -261,7 +261,7 @@
 <body>
 <div class="container">
   <h1>星色/音楽院カレンダー</h1>
-  <div class="subtitle">ステディ全27名+カレ全5名(2026年11月14日現在)</div>
+  <div class="subtitle">ステディ全28名+カレ全5名(2026年11月30日現在)</div>
 
   <!-- 誕生日順・デビュー日順・デビュー順 -->
   <div class="tab-panel" id="panel-cal">
@@ -349,7 +349,7 @@ const WORKS = {
   H: { label: 'ハートビート音楽院', color: '#FF88B6', release: [2025, 7, 19] },
 };
 
-/* キャラクター(星色ステディ27名・ハートビート音楽院5名。誕生日・デビュー日つき) */
+/* キャラクター(星色ステディ28名・ハートビート音楽院5名。誕生日・デビュー日つき) */
 const STEADY = [
   { name: '氷室蓮',     color: '#7597E1', debut: [2023,2,1],  bday: [2,22] },
   { name: '白鳥恭治',   color: '#DD91EB', debut: [2023,2,1],  bday: [4,3]  },
@@ -378,6 +378,7 @@ const STEADY = [
   { name: '加賀美枕',   color: '#735F68', debut: [2025,3,10], bday: [6,18] },
   { name: '阿桜夕陽',   color: '#432045', debut: [2025,10,7], bday: [4,12] },
   { name: 'Raita',      color: '#217166', debut: [2026,9,25], bday: [8,24] },
+  { name: '百目鬼修二', color: '#F5F3FB', debut: [2026,12,2], bday: [2,2] },
 ];
 const KARE = [
   { name: '獅堂ケイ',   color: '#BF014E', debut: [2025,7,19], bday: [6,22] },
@@ -854,7 +855,8 @@ function dateLabel(c, m) {
   if (m === 'debut') {
     const full = `${c.debut[0]}年${c.debut[1]}月${c.debut[2]}日`;
     const since = -diffDays(new Date(c.debut[0], c.debut[1]-1, c.debut[2]));
-    return `${full}<span class="days-note">${since}日前</span>`;
+    const note = since < 0 ? `あと${-since}日` : since === 0 ? '今日' : `${since}日前`;
+    return `${full}<span class="days-note">${note}</span>`;
   }
   if (m === 'birthday') {
     const md = `${c.bday[0]}月${c.bday[1]}日`;
