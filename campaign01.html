@@ -500,6 +500,7 @@ const CHARACTERS = [
   { pool: 'S', idx: 25, name: '加賀美枕',   color: '#735F68' },
   { pool: 'S', idx: 26, name: '阿桜夕陽',   color: '#432045' },
   { pool: 'S', idx: 27, name: 'Raita',      color: '#217166' },
+  { pool: 'S', idx: 28, name: '百目鬼修二', color: '#F5F3FB' },
   { pool: 'H', idx: 1,  name: '獅堂ケイ',   color: '#BF014E' },
   { pool: 'H', idx: 2,  name: '漣大和',     color: '#4289BD' },
   { pool: 'H', idx: 3,  name: '綿谷めぐる', color: '#F5F4F9' },
@@ -1058,7 +1059,7 @@ function sendKey(c) {
   return a ? Date.UTC(a.y, a.m - 1, a.d) : null;
 }
 function dlKey(c) { return c.dl ? deadlineMs(c.dl) : null; }
-/* ステータス順: 応募前→応募済み→送付予定日→遅延中(同じ状況の中では送付時期順、続いて応募期限順)
+/* ステータス順: 応募前→応募済み→遅延中(同じ状況の中では送付時期順、続いて応募期限順)
    送付時期順: 送付時期の日付順(未設定は常に最後)
    登録順: 登録した順
    いずれも asc=false で逆順(△昇順 / ▽降順) */
@@ -1113,7 +1114,7 @@ function sideHtml(c) {
   return `<div class="camp-side">
     <span class="status-badge"${c.status === 'done' ? '' : ` style="background:${st.color};"`}>${st.label}</span>
     <button type="button" class="icon-btn" data-act="edit" data-id="${c.id}">編集</button>
-    <button type="button" class="icon-btn del" data-act="del" data-id="${c.id}">削除</button>
+    <button type="button" class="icon-btn" data-act="del" data-id="${c.id}">削除</button>
   </div>`;
 }
 function activeCard(c, now) {
